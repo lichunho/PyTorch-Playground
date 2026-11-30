@@ -52,7 +52,7 @@ def generate_launch_description():
         package='ros_gz_sim',
         executable='create',
         arguments=['-topic', 'rover_description', '-name', 'rover_drivebase',
-                '-x', '0', '-y', '0', '-z', '0.1'],
+                '-x', '0', '-y', '0', '-z', '0.3'],
         output='screen',
     )
 
@@ -83,6 +83,8 @@ def generate_launch_description():
             executable='parameter_bridge',
             arguments=[
                 '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+                '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
+                '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
                 '/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model',
                 '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
                 '/tf_static@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
